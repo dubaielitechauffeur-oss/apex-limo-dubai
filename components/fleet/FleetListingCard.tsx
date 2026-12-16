@@ -7,6 +7,7 @@ import type { PlainFleetVehicle } from "@/data/fleet";
 import { getWhatsAppLink } from "@/lib/constants";
 import { formatAedPrice } from "@/lib/format";
 import Ltr from "@/components/shared/Ltr";
+import VideoPlayButton from "@/components/shared/VideoPlayButton";
 import type { SiteContact } from "@/lib/public/site-contact";
 
 interface FleetListingCardProps {
@@ -101,6 +102,7 @@ export default async function FleetListingCard({ vehicle, contact, headingLevel:
         <span className="absolute start-5 top-5 inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-obsidian shadow-sm">
           {t("driverIncluded")}
         </span>
+        <VideoPlayButton videoUrl={vehicle.videoUrl} title={vehicle.name} className="absolute bottom-5 end-5" />
         {vehicle.badge ? (
           <span className="absolute end-5 top-5 inline-flex items-center rounded-full border border-gold/60 bg-black/55 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-gold backdrop-blur-sm">
             {vehicle.badge}

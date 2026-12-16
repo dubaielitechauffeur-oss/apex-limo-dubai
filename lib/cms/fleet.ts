@@ -9,6 +9,7 @@ import { hasPermission, isSuperAdmin, type AuthzContext } from "@/lib/permission
 import { isValidSlug } from "./slug";
 import { emptyLocalizedText, type LocalizedText } from "./localized";
 import { emptySeoMeta, type SeoMeta } from "./seo";
+import { parseVideoUrl } from "@/lib/video-embed";
 
 // ── Vehicle categories ──────────────────────────────────────────────────
 
@@ -168,6 +169,7 @@ export interface VehicleDetail {
   images: { id: string; mediaId: string; url: string; alt: string; mobileMediaId: string | null; mobileUrl: string | null; sortOrder: number }[];
   amenities: string[];
   popularFor: { serviceId: string | null; locationId: string | null }[];
+  videoUrl: string;
   seo: SeoMeta;
   status: PublishStatus;
   sortOrder: number;
@@ -199,6 +201,7 @@ export interface VehicleInput {
   mobileImageIds?: (string | null)[];
   amenities?: string[];
   popularFor?: { serviceId: string | null; locationId: string | null }[];
+  videoUrl?: string;
   seo: SeoMeta;
   status: PublishStatus;
   sortOrder: number;
@@ -359,6 +362,7 @@ export async function getVehicle(id: string): Promise<RoleAdminResult<VehicleDet
       popularFor: Array.isArray(row.popularFor)
         ? (row.popularFor as { serviceId: string | null; locationId: string | null }[])
         : [],
+      videoUrl: row.videoUrl ?? "",
       seo: (row.seo as unknown as SeoMeta | null) ?? emptySeoMeta(),
       status: row.status,
       sortOrder: row.sortOrder,
@@ -421,6 +425,7 @@ function buildData(input: VehicleInput): Omit<Prisma.VehicleUncheckedCreateInput
     rates: input.rates as unknown as Prisma.InputJsonValue,
     amenities: (input.amenities ?? []) as unknown as Prisma.InputJsonValue,
     popularFor: (input.popularFor ?? []) as unknown as Prisma.InputJsonValue,
+    videoUrl: input.videoUrl?.trim() || null,
     seo: input.seo as unknown as Prisma.InputJsonValue,
     status: input.status,
     sortOrder: input.sortOrder,
@@ -435,6 +440,9 @@ function validateVehicleInput(input: VehicleInput): string | null {
   if (!input.description.en.trim()) return "English description is required.";
   if (input.passengers < 1) return "Passenger capacity must be at least 1.";
   if (input.luggage < 0) return "Luggage capacity cannot be negative.";
+  if (input.videoUrl?.trim() && !parseVideoUrl(input.videoUrl)) {
+    return "Video link must be an https YouTube, Vimeo or direct .mp4/.webm link.";
+  }
   return null;
 }
 

@@ -155,6 +155,16 @@ export function VehicleForm({
         />
       </div>
 
+      <div className="rounded-lg border border-gray-200 bg-white p-5">
+        <FormField
+          id="videoUrl"
+          label="Video link (optional)"
+          hint='Adds a "Watch video" button on this vehicle&apos;s images. Paste an https YouTube or Vimeo link, or a direct .mp4 URL. Leave blank for no video.'
+        >
+          <input id="videoUrl" name="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." defaultValue={vehicle?.videoUrl ?? ""} className={ADMIN_INPUT_CLASSES} />
+        </FormField>
+      </div>
+
       <AmenitiesField initial={vehicle?.amenities ?? []} />
 
       <PopularForField

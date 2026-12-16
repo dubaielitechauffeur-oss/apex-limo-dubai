@@ -3452,6 +3452,8 @@ export interface PlainFleetVehicle {
   isPlaceholder?: boolean;
   amenities?: string[];
   popularFor?: PlainPopularForChip[];
+  /** Admin-set https video link (YouTube/Vimeo/MP4); drives the "Watch video" button. */
+  videoUrl?: string;
   /** See the note on PlainService.seo. */
   seo?: PublicSeo;
   /** Locales this row actually has translated copy for. Undefined means all

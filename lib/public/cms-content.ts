@@ -22,6 +22,7 @@ import {
 } from "@/data/blog";
 import { getAllFaqs as staticGetAllFaqs, type PlainFaqHubEntry } from "@/data/faqHub";
 import { TESTIMONIALS, type Testimonial } from "@/data/testimonials";
+import { parseVideoUrl } from "@/lib/video-embed";
 import { BRANDS, type Brand } from "@/data/brands";
 import {
   getAllVehicles as staticGetAllVehicles,
@@ -672,6 +673,7 @@ function mapVehicle(
     isPlaceholder: row.isPlaceholder,
     amenities: Array.isArray(row.amenities) ? (row.amenities as string[]) : undefined,
     popularFor: buildPopularForChips(row, locale),
+    videoUrl: parseVideoUrl(row.videoUrl) ? row.videoUrl?.trim() : undefined,
     seo: resolvePublicSeo(row.seo, locale, ogImageUrlById) ?? undefined,
     // Vehicle `name`/`brand`/`model` are proper nouns and stay Latin script.
     availableLocales: availableLocalesFor([row.description, row.longDescription, row.idealFor]),

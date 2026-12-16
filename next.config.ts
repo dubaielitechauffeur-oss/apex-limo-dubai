@@ -46,7 +46,9 @@ const CONTENT_SECURITY_POLICY = [
   `img-src 'self' data: https://${VERCEL_BLOB_HOST} https://www.google-analytics.com https://www.googletagmanager.com`,
   "font-src 'self' data:",
   "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
-  "frame-src 'none'",
+  // Vehicle "Watch video" popup: YouTube (privacy-enhanced domain) and Vimeo embeds.
+  "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+  `media-src 'self' https://${VERCEL_BLOB_HOST}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

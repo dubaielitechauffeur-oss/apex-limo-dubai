@@ -353,6 +353,9 @@ model Vehicle {
   /// chip with anchor tags on the public detail page. Distinct from
   /// `idealFor` (free-text tagline) which stays for backwards compat.
   popularFor      Json?
+  /// Optional https link (YouTube, Vimeo or direct .mp4) — shows a "Watch video"
+  /// button over the vehicle's images on the public site.
+  videoUrl        String?
   isPlaceholder   Boolean       @default(false)
   isFeatured      Boolean       @default(false)
   rates           Json

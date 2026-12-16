@@ -119,5 +119,11 @@
     "close": "关闭优惠",
     "imageAlt": "黑色梅赛德斯V级前四分之三视角,置身大理石地面展厅",
     "whatsappMessage": "您好,我想预订梅赛德斯V级,享{percent}%折扣。优惠码:{code}"
+  },
+  "video": {
+    "watch": "观看视频",
+    "watchAriaLabel": "观看 {name} 的视频",
+    "dialogAriaLabel": "{name} 视频",
+    "close": "关闭视频"
   }
 }

@@ -119,5 +119,11 @@
     "close": "Angebot schließen",
     "imageAlt": "Schwarze Mercedes V-Klasse in Vorderansicht von schräg vorne in einem Showroom mit Marmorboden",
     "whatsappMessage": "Hallo, ich möchte die Mercedes V-Klasse mit {percent}% Rabatt buchen. Promo-Code: {code}"
+  },
+  "video": {
+    "watch": "Video ansehen",
+    "watchAriaLabel": "Video zu {name} ansehen",
+    "dialogAriaLabel": "Video zu {name}",
+    "close": "Video schließen"
   }
 }

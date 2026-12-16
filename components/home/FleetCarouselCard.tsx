@@ -6,6 +6,7 @@ import type { PlainFleetVehicle } from "@/data/fleet";
 import { getWhatsAppLink } from "@/lib/constants";
 import { formatAedPrice } from "@/lib/format";
 import Ltr from "@/components/shared/Ltr";
+import VideoPlayButton from "@/components/shared/VideoPlayButton";
 import type { SiteContact } from "@/lib/public/site-contact";
 
 export interface FleetCarouselCardLabels {
@@ -82,6 +83,7 @@ export default function FleetCarouselCard({ vehicle, labels, contact, tone = "li
         <span className="absolute start-4 top-4 inline-flex items-center rounded-full bg-gold px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-obsidian shadow-sm">
           {vehicle.brand}
         </span>
+        <VideoPlayButton videoUrl={vehicle.videoUrl} title={vehicle.name} className="absolute bottom-3 end-3" />
       </div>
 
       {/* Brand bar */}

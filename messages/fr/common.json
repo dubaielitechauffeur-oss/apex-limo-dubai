@@ -119,5 +119,11 @@
     "close": "Fermer l'offre",
     "imageAlt": "Mercedes Classe V noire vue avant trois-quarts dans un showroom au sol en marbre",
     "whatsappMessage": "Bonjour, je souhaite réserver la Mercedes Classe V avec {percent}% de réduction. Code promo : {code}"
+  },
+  "video": {
+    "watch": "Voir la vidéo",
+    "watchAriaLabel": "Voir la vidéo de {name}",
+    "dialogAriaLabel": "Vidéo de {name}",
+    "close": "Fermer la vidéo"
   }
 }

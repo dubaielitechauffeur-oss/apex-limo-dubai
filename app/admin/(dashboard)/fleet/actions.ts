@@ -73,6 +73,7 @@ function readVehicleInput(formData: FormData): VehicleInput {
       }
       return out;
     })(),
+    videoUrl: String(formData.get("videoUrl") ?? "").trim(),
     seo: readSeoField(formData),
     status: String(formData.get("status") ?? "draft") as PublishStatus,
     sortOrder: Number(formData.get("sortOrder") ?? 0) || 0,

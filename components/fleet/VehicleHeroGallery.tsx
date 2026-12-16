@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Car, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PlainFleetVehicle } from "@/data/fleet";
 import { useInfiniteCarousel } from "@/components/home/useInfiniteCarousel";
+import VideoPlayButton from "@/components/shared/VideoPlayButton";
 import DirectionalIcon from "@/components/shared/DirectionalIcon";
 import CarouselPauseButton from "@/components/shared/CarouselPauseButton";
 import { isRtlLocale } from "@/i18n/locale-metadata";
@@ -146,6 +147,7 @@ export function VehicleGalleryCarousel({
         <span className="absolute start-4 top-4 inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-obsidian shadow-sm">
           {categoryLabel}
         </span>
+        <VideoPlayButton videoUrl={vehicle.videoUrl} title={vehicle.name} className="absolute bottom-4 end-4" />
       </div>
     );
   }
@@ -211,6 +213,7 @@ export function VehicleGalleryCarousel({
         <span className="absolute end-4 top-4 inline-flex items-center rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-ivory backdrop-blur-sm">
           {activeRealIndex + 1} / {images.length}
         </span>
+        <VideoPlayButton videoUrl={vehicle.videoUrl} title={vehicle.name} className="absolute bottom-3 end-3" />
 
         <button
           type="button"

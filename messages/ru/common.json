@@ -119,5 +119,11 @@
     "close": "Закрыть предложение",
     "imageAlt": "Чёрный Mercedes V-Class спереди сбоку в шоуруме с мраморным полом",
     "whatsappMessage": "Здравствуйте, хочу забронировать Mercedes V-Class со скидкой {percent}%. Промокод: {code}"
+  },
+  "video": {
+    "watch": "Смотреть видео",
+    "watchAriaLabel": "Смотреть видео: {name}",
+    "dialogAriaLabel": "Видео: {name}",
+    "close": "Закрыть видео"
   }
 }

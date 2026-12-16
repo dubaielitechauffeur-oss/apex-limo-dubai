@@ -285,6 +285,7 @@ describe("vehicle ordering follows the admin's sort order", () => {
       isPlaceholder: false,
       amenities: [],
       popularFor: [],
+      videoUrl: null,
       seo: null,
     };
   }
