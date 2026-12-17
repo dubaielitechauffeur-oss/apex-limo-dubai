@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { getAuthzContext, isSuperAdmin } from "@/lib/permissions/context";
+import { revalidatePublicServices } from "@/lib/cms/revalidate";
 
 const MIGRATE_SECRET = process.env.MIGRATE_SECRET;
 
@@ -198,6 +199,11 @@ async function importMissingServices(prisma: PrismaClient, results: { created: n
         }
       });
       results.created++;
+      // The deploy that added this service prerendered its page while the
+      // row did not exist yet, so the cached copy is a 404 that would
+      // otherwise stand for the 24-hour ISR window. Mark it (and the listing,
+      // homepage grid, footer and sitemap) stale now.
+      revalidatePublicServices(service.slug);
     } catch (e) {
       results.errors.push(`service ${service.slug}: ${e}`);
     }
