@@ -936,7 +936,7 @@ export async function getServiceSitemapEntries(): Promise<SitemapEntry[]> {
       }));
     },
     (result) => result.length === 0,
-    () => staticGetAllServices(routing.defaultLocale).map((s) => ({ slug: s.slug }))
+    () => staticGetAllServices(routing.defaultLocale).map((s) => ({ slug: s.slug, availableLocales: s.availableLocales }))
   );
 }
 

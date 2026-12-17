@@ -10,6 +10,9 @@ import {
   PartyPopper,
   Heart,
   Users,
+  Building2,
+  Gem,
+  Car,
   TrendingUp,
   Check,
   Star,
@@ -25,6 +28,8 @@ import BookingCTA from "@/components/home/BookingCTA";
 import FleetCarousel from "@/components/home/FleetCarousel";
 import BrandsShowcase from "@/components/home/BrandsShowcase";
 import RichParagraph from "@/components/services/RichParagraph";
+import ServiceBody from "@/components/services/ServiceBody";
+import { parseServiceBody } from "@/lib/service-body";
 import ServiceRatingSection from "@/components/services/ServiceRatingSection";
 import OtherServicesGrid from "@/components/services/OtherServicesGrid";
 import CoverageBlock from "@/components/shared/CoverageBlock";
@@ -55,6 +60,9 @@ const ICONS: Record<string, LucideIcon> = {
   "vip-transportation": ShieldCheck,
   "event-transportation": PartyPopper,
   "wedding-chauffeur": Heart,
+  "staff-transportation": Building2,
+  "luxury-limousine-dubai": Gem,
+  "private-transportation": Car,
 };
 
 /** Icon shown next to each service's contextual rating metric — keyed by
@@ -67,6 +75,9 @@ const METRIC_ICONS: Record<string, LucideIcon> = {
   "vip-transportation": ShieldCheck,
   "event-transportation": TrendingUp,
   "wedding-chauffeur": Users,
+  "staff-transportation": Users,
+  "luxury-limousine-dubai": Gem,
+  "private-transportation": Car,
 };
 
 export async function generateStaticParams() {
@@ -144,6 +155,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     .filter((s) => s.slug !== service.slug)
     .slice(0, 3);
   const whatsappMessage = t("detail.whatsappMessage", { name: service.name });
+  const bodyBlocks = parseServiceBody(service.longDescription);
   const contact = await getSiteContact();
 
   // Up to 3 related vehicles (previously only the first match rendered) —
@@ -285,14 +297,24 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {/* Service content zone */}
       <Section tone="ivory">
       <Container>
-        {/* Long-form SEO copy, shortened, with natural internal links */}
-        <Reveal className="max-w-3xl space-y-5">
-          {service.longDescription.map((paragraph, index) => (
-            <RichParagraph key={index} text={paragraph} />
-          ))}
-        </Reveal>
+        {/* Long-form SEO copy, with natural internal links. Copy that uses
+            heading / list / image markers (lib/service-body.ts) renders as
+            structured sections; plain paragraphs render exactly as before. */}
+        {bodyBlocks.some((block) => block.type !== "paragraph") ? (
+          <Reveal className="max-w-3xl">
+            <ServiceBody blocks={bodyBlocks} />
+          </Reveal>
+        ) : (
+          <Reveal className="max-w-3xl space-y-5">
+            {service.longDescription.map((paragraph, index) => (
+              <RichParagraph key={index} text={paragraph} />
+            ))}
+          </Reveal>
+        )}
 
-        {/* Benefits */}
+        {/* Benefits — omitted when a service has none (its body copy
+            carries its own benefits section) */}
+        {service.benefits.length > 0 ? (
         <div className="mt-20">
           <Reveal>
             <SectionHeading eyebrow={t("detail.benefitsEyebrow")} title={hd("benefits", t("detail.benefitsTitle"))} align="left" tone="light" />
@@ -306,8 +328,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             ))}
           </ul>
         </div>
+        ) : null}
 
         {/* Why Choose Apex */}
+        {service.whyChoose.length > 0 ? (
         <div className="mt-20">
           <Reveal>
             <SectionHeading
@@ -326,6 +350,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             ))}
           </div>
         </div>
+        ) : null}
       </Container>
       </Section>
 
