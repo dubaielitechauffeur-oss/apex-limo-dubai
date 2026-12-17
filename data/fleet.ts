@@ -97,7 +97,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "mercedes-maybach-s-class",
     brand: "Mercedes-Maybach",
     model: "S-Class",
-    rates: { tenHours: 3890, fiveHours: 2690, oneHour: 1890, airport: 1445, extraHour: 650, additionalCity: 650 },
+    rates: { tenHours: 2990, fiveHours: 2190, oneHour: 1490, airport: 1290, extraHour: 650, additionalCity: 650 },
     images: [
       {
         src: "/images/fleet/mercedes-maybach-s-class/mercedes-maybach-s-class-1.webp",
@@ -548,7 +548,7 @@ export const FLEET: FleetVehicle[] = [
     },
     brand: "Mercedes-Benz",
     model: "S-Class",
-    rates: { tenHours: 2190, fiveHours: 1290, oneHour: 790, airport: 590, extraHour: 300, additionalCity: 300 },
+    rates: { tenHours: 2190, fiveHours: 1290, oneHour: 690, airport: 690, extraHour: 300, additionalCity: 300 },
     images: [
       {
         src: "/images/fleet/mercedes-s-class/mercedes-s-class-1.webp",
@@ -990,7 +990,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "cadillac-escalade",
     brand: "Cadillac",
     model: "Escalade ESV",
-    rates: { tenHours: 1990, fiveHours: 1590, oneHour: 1090, airport: 690, extraHour: 350, additionalCity: 350 },
+    rates: { tenHours: 1990, fiveHours: 1590, oneHour: 1090, airport: 590, extraHour: 350, additionalCity: 350 },
     images: [
       {
         src: "/images/fleet/cadillac-escalade/cadillac-escalade-1.webp",
@@ -1214,7 +1214,7 @@ export const FLEET: FleetVehicle[] = [
     },
     brand: "Mercedes-Benz",
     model: "V-Class",
-    rates: { tenHours: 1199, fiveHours: 745, oneHour: 290, airport: 345, extraHour: 250, additionalCity: 250 },
+    rates: { tenHours: 1190, fiveHours: 750, oneHour: 350, airport: 345, extraHour: 250, additionalCity: 250 },
     images: [
       {
         src: "/images/fleet/mercedes-v-class/mercedes-v-class-1.webp",
@@ -1671,7 +1671,7 @@ export const FLEET: FleetVehicle[] = [
     },
     brand: "Mercedes-Maybach",
     model: "Sprinter",
-    rates: { tenHours: 1990, fiveHours: 1090, oneHour: 690, airport: 745, extraHour: 450, additionalCity: 450 },
+    rates: { tenHours: 2390, fiveHours: 1490, oneHour: 990, airport: 745, extraHour: 450, additionalCity: 450 },
     images: [
       {
         src: "/images/fleet/mercedes-maybach-sprinter/mercedes-maybach-sprinter-1.webp",
@@ -2114,7 +2114,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "lexus-es-300h",
     brand: "Lexus",
     model: "ES 300h",
-    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 245, extraHour: 210, additionalCity: 210 },
+    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 290, extraHour: 210, additionalCity: 210 },
     images: [
       {
         src: "/images/fleet/lexus-es-300h/lexus-es-300h-1.webp",
@@ -2329,7 +2329,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "rolls-royce-cullinan-mansory",
     brand: "Rolls-Royce",
     model: "Cullinan Mansory",
-    rates: { tenHours: 5290, fiveHours: 3690, oneHour: 2990, airport: 2090, extraHour: 1400, additionalCity: 1400 },
+    rates: { tenHours: 6490, fiveHours: 4190, oneHour: 2690, airport: 1990, extraHour: 1400, additionalCity: 1400 },
     images: [
       {
         src: "/images/fleet/rolls-royce-cullinan-mansory/rolls-royce-cullinan-mansory-1.webp",
@@ -2544,7 +2544,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "tesla-model-y",
     brand: "Tesla",
     model: "Model Y",
-    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 245, extraHour: 230, additionalCity: 230 },
+    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 290, extraHour: 230, additionalCity: 230 },
     images: [
       {
         src: "/images/fleet/tesla-model-y/tesla-model-y-1.webp",
@@ -2971,7 +2971,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "tesla-model-3",
     brand: "Tesla",
     model: "Model 3",
-    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 245, extraHour: 210, additionalCity: 210 },
+    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 290, extraHour: 210, additionalCity: 210 },
     images: [
       {
         src: "/images/fleet/tesla-model-3/tesla-model-3-1.webp",
@@ -3187,7 +3187,7 @@ export const FLEET: FleetVehicle[] = [
     slug: "byd-han",
     brand: "BYD",
     model: "Han",
-    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 245, extraHour: 240, additionalCity: 240 },
+    rates: { tenHours: 990, fiveHours: 590, oneHour: 390, airport: 290, extraHour: 240, additionalCity: 240 },
     // NOTE: byd-han/2.jpg and byd-han/3.jpg in the uploaded folder are a
     // different vehicle's interior (a Rolls-Royce cabin — see the embroidered
     // "R" headrest logo), not the BYD Han. Only the verified exterior hero is

@@ -772,6 +772,34 @@ async function fetchVehicleRowsWhere(extraWhere: { slug?: string } = {}) {
   });
 }
 
+/**
+ * Prices come from the admin panel (`Vehicle.rates`) and from nowhere else.
+ *
+ * When a vehicle page falls back to the static `data/fleet.ts` copy (database
+ * unreachable, or a preview deployment with no `DATABASE_URL`), that copy's
+ * rates are whatever was typed into the file when it was written — not what
+ * the owner last set in /admin/pricing. Serving them put a second, stale price
+ * list on the site: preview deployments and DB outages showed different prices
+ * from the admin panel, with nothing on the page to say why.
+ *
+ * So the fallback keeps the vehicle (name, photos, copy) but drops its prices:
+ * every rate is 0, which every public surface already renders as "Price on
+ * request" and which `vehicleJsonLd` leaves out of the structured data. The
+ * site may show no price, but it never shows a price the admin did not set.
+ */
+const NO_RATES: PlainFleetVehicle["rates"] = {
+  oneHour: 0,
+  fiveHours: 0,
+  tenHours: 0,
+  airport: 0,
+  extraHour: 0,
+  additionalCity: 0,
+};
+
+function withoutRates(vehicle: PlainFleetVehicle): PlainFleetVehicle {
+  return { ...vehicle, rates: { ...NO_RATES } };
+}
+
 /** Every published vehicle — the listing/carousel path. */
 function fetchAllVehicleRows() {
   return fetchVehicleRowsWhere();
@@ -801,7 +829,7 @@ export async function getAllVehicles(locale: Locale): Promise<PlainFleetVehicle[
       return rows.map((row) => mapVehicle(row, locale, ogImages));
     },
     (result) => result.length === 0,
-    () => staticGetAllVehicles(locale)
+    () => staticGetAllVehicles(locale).map(withoutRates)
   );
 }
 
@@ -819,7 +847,10 @@ export async function getVehicleBySlug(slug: string, locale: Locale): Promise<Pl
       return mapVehicle(row, locale, ogImages);
     },
     () => prisma.vehicle.count({ where: PUBLISHED }),
-    () => staticGetVehicleBySlug(slug, locale)
+    () => {
+      const vehicle = staticGetVehicleBySlug(slug, locale);
+      return vehicle ? withoutRates(vehicle) : undefined;
+    }
   );
 }
 

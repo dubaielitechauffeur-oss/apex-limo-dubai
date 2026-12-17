@@ -211,6 +211,41 @@ describe("empty CMS table fallback — every query resolves with zero rows", () 
 });
 
 /**
+ * Prices come only from the admin panel. The static copy's rates are not
+ * what the owner last set, so the fallback serves every vehicle with its
+ * rates zeroed ("Price on request") instead of a second, stale price list.
+ */
+describe("vehicle fallback never shows a price the admin did not set", () => {
+  const isZeroed = (rates: object) => Object.values(rates).every((value) => value === 0);
+
+  it("getAllVehicles zeroes every rate when the database is down", async () => {
+    mockVehicle.findMany.mockRejectedValue(DB_ERROR);
+    const result = await getAllVehicles("en");
+    expect(result.length).toBe(FLEET.length);
+    expect(result.every((v) => isZeroed(v.rates))).toBe(true);
+  });
+
+  it("getAllVehicles zeroes every rate when the table is empty", async () => {
+    mockVehicle.findMany.mockResolvedValue([]);
+    const result = await getAllVehicles("en");
+    expect(result.every((v) => isZeroed(v.rates))).toBe(true);
+  });
+
+  it("getVehicleBySlug zeroes the rates of the static copy", async () => {
+    mockVehicle.findMany.mockRejectedValue(DB_ERROR);
+    const result = await getVehicleBySlug(FLEET[0].slug, "en");
+    expect(result?.slug).toBe(FLEET[0].slug);
+    expect(isZeroed(result!.rates)).toBe(true);
+  });
+
+  it("does not modify the static data itself", async () => {
+    mockVehicle.findMany.mockRejectedValue(DB_ERROR);
+    await getAllVehicles("en");
+    expect(FLEET[0].rates.tenHours).toBeGreaterThan(0);
+  });
+});
+
+/**
  * A slug the CMS does not have must 404 while the CMS holds published rows.
  * Falling back to data/*.ts on "not found" kept retired and renamed slugs
  * (e.g. /ar/fleet/mercedes-v-class) answering 200 and indexable.
