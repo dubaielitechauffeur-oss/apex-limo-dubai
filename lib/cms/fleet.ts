@@ -564,9 +564,11 @@ export async function restoreVehicle(id: string): Promise<RoleAdminResult<{ id: 
 // PUBLIC_CMS_INTEGRATION.md/FLEET_CMS.md) and are gated with the dedicated
 // `pricing:*` permissions rather than `fleet:*`, since this is the Pricing
 // module's own read/write surface even though it shares the Vehicle row.
-// Values here are never rendered on the public site (chauffeur rates are
-// always quoted per-trip on WhatsApp/quote request) — they're an internal
-// reference sheet for the sales team.
+// These are the public prices: the fleet carousel, listing/category pages,
+// vehicle pages and their Offer structured data all render them, and nothing
+// else on the site supplies a price (the static `data/fleet.ts` fallback is
+// served with its rates zeroed — see `withoutRates` in
+// lib/public/cms-content.ts).
 
 export interface VehiclePricingItem {
   id: string;

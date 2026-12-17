@@ -19,7 +19,7 @@ export default async function PricingPage() {
     <div>
       <PageHeader
         title="Pricing"
-        subtitle="Chauffeur rates (AED) per vehicle, per package — the same duration grid shown on each vehicle's Fleet page and detail page. Never displayed publicly; confirmed pricing is always quoted per-trip on WhatsApp or a quote request."
+        subtitle="Chauffeur rates (AED) per vehicle, per package. These are the only prices the public site shows — on the homepage fleet carousel, the Fleet listing and category pages, each vehicle's page and its Google structured data. A saved change goes live straight away; a rate left at 0 shows as “Price on request”."
       />
 
       {!result.success ? (
