@@ -22,7 +22,10 @@
       "luxuryChauffeur": "Chauffeur de luxe",
       "vipTransportation": "Transport VIP",
       "eventTransportation": "Transport événementiel",
-      "weddingChauffeur": "Chauffeur de mariage"
+      "weddingChauffeur": "Chauffeur de mariage",
+      "staffTransportation": "Transport du personnel",
+      "luxuryLimousine": "Limousine de luxe",
+      "privateTransportation": "Transport privé"
     },
     "locationsChildren": {
       "dubaiMarina": "Dubai Marina",

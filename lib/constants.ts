@@ -95,6 +95,9 @@ export const NAV_LINKS = [
       { key: "vipTransportation", href: "/services/vip-transportation" },
       { key: "eventTransportation", href: "/services/event-transportation" },
       { key: "weddingChauffeur", href: "/services/wedding-chauffeur" },
+      { key: "staffTransportation", href: "/services/staff-transportation" },
+      { key: "luxuryLimousine", href: "/services/luxury-limousine-dubai" },
+      { key: "privateTransportation", href: "/services/private-transportation" },
     ],
   },
   {

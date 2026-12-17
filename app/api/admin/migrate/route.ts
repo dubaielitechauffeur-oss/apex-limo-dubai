@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/db";
 import type { PrismaClient } from "@/lib/generated/prisma/client";
 import { FLEET } from "@/data/fleet";
+import { SERVICES, type Service } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -123,6 +124,84 @@ async function resyncVehicleImages(prisma: PrismaClient) {
   }
 
   return results;
+}
+
+/** The `seo` JSON for a new service row: the data file's own meta/H1 when it
+ *  declares them, otherwise the name + summary default every service got. */
+function serviceSeo(service: Service): Prisma.InputJsonValue {
+  if (!service.seo) {
+    return emptySeo(service.name, service.shortDescription);
+  }
+  return {
+    title: service.seo.title,
+    description: service.seo.description,
+    h1: service.seo.h1 ?? {},
+    headings: service.seo.headings ?? {},
+    ogImageId: null,
+    canonical: null,
+    noIndex: false,
+    noFollow: false,
+  } as Prisma.InputJsonValue;
+}
+
+/**
+ * Creates any service in data/services.ts that the database does not have
+ * yet, with its FAQs. Existing rows are skipped and never modified, so this
+ * can't overwrite an editor's changes — the same rule as the vehicle import.
+ * New services are appended after the existing ones in the admin ordering.
+ */
+async function importMissingServices(prisma: PrismaClient, results: { created: number; skipped: number; errors: string[] }) {
+  const last = await prisma.service.findFirst({ orderBy: { sortOrder: "desc" }, select: { sortOrder: true } });
+  let sortOrder = (last?.sortOrder ?? -1) + 1;
+
+  for (const service of SERVICES) {
+    try {
+      const existing = await prisma.service.findUnique({ where: { slug: service.slug }, select: { id: true } });
+      if (existing) {
+        results.skipped++;
+        continue;
+      }
+
+      await prisma.$transaction(async (tx) => {
+        const row = await tx.service.create({
+          data: {
+            slug: service.slug,
+            name: service.name as unknown as Prisma.InputJsonValue,
+            tagline: service.tagline as unknown as Prisma.InputJsonValue,
+            heroSubtitle: service.heroSubtitle as unknown as Prisma.InputJsonValue,
+            shortDescription: service.shortDescription as unknown as Prisma.InputJsonValue,
+            longDescription: service.longDescription as unknown as Prisma.InputJsonValue,
+            benefits: service.benefits as unknown as Prisma.InputJsonValue,
+            whyChoose: service.whyChoose as unknown as Prisma.InputJsonValue,
+            tags: service.tags as unknown as Prisma.InputJsonValue,
+            ratingMetric: {
+              value: service.ratingMetric.value,
+              label: service.ratingMetric.label,
+            } as unknown as Prisma.InputJsonValue,
+            imageUrl: service.image.src,
+            imageAlt: service.image.alt as unknown as Prisma.InputJsonValue,
+            seo: serviceSeo(service),
+            status: "published",
+            publishedAt: new Date(),
+            sortOrder: sortOrder++,
+          },
+        });
+        for (const [faqIndex, faq] of service.faqs.entries()) {
+          await tx.faq.create({
+            data: {
+              serviceId: row.id,
+              question: faq.question as unknown as Prisma.InputJsonValue,
+              answer: faq.answer as unknown as Prisma.InputJsonValue,
+              sortOrder: faqIndex,
+            },
+          });
+        }
+      });
+      results.created++;
+    } catch (e) {
+      results.errors.push(`service ${service.slug}: ${e}`);
+    }
+  }
 }
 
 export async function POST(request: Request) {
@@ -252,6 +331,10 @@ export async function POST(request: Request) {
         results.errors.push(`${vehicle.slug}: ${e}`);
       }
     }
+
+    // Services: picks up new pages added to data/services.ts (e.g. the
+    // agency pages) without touching any service already in the database.
+    await importMissingServices(prisma, results);
   } catch (error) {
     console.error("[api/admin/migrate] import failed:", error);
     return NextResponse.json({ error: "Migration failed. See server logs." }, { status: 500 });

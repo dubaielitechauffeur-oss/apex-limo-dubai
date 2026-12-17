@@ -22,7 +22,10 @@
       "luxuryChauffeur": "سائق فاخر",
       "vipTransportation": "نقل كبار الشخصيات",
       "eventTransportation": "نقل الفعاليات",
-      "weddingChauffeur": "سائق حفلات الزفاف"
+      "weddingChauffeur": "سائق حفلات الزفاف",
+      "staffTransportation": "نقل الموظفين",
+      "luxuryLimousine": "ليموزين فاخرة",
+      "privateTransportation": "النقل الخاص"
     },
     "locationsChildren": {
       "dubaiMarina": "Dubai Marina",

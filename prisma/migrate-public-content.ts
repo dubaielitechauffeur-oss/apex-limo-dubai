@@ -100,7 +100,19 @@ async function migrateServices() {
           } as unknown as Prisma.InputJsonValue,
           imageUrl: service.image.src,
           imageAlt: service.image.alt as unknown as Prisma.InputJsonValue,
-          seo: emptySeo(service.name, service.shortDescription),
+          heroSubtitle: service.heroSubtitle as unknown as Prisma.InputJsonValue,
+          seo: service.seo
+            ? ({
+                title: service.seo.title,
+                description: service.seo.description,
+                h1: service.seo.h1 ?? {},
+                headings: service.seo.headings ?? {},
+                ogImageId: null,
+                canonical: null,
+                noIndex: false,
+                noFollow: false,
+              } as Prisma.InputJsonValue)
+            : emptySeo(service.name, service.shortDescription),
           status: "published",
           publishedAt: new Date(),
           sortOrder: index,

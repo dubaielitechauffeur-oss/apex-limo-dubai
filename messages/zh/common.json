@@ -22,7 +22,10 @@
       "luxuryChauffeur": "豪华专属司机",
       "vipTransportation": "VIP专车服务",
       "eventTransportation": "活动用车",
-      "weddingChauffeur": "婚礼专车"
+      "weddingChauffeur": "婚礼专车",
+      "staffTransportation": "员工接送",
+      "luxuryLimousine": "豪华礼宾车",
+      "privateTransportation": "私人专车"
     },
     "locationsChildren": {
       "dubaiMarina": "Dubai Marina",

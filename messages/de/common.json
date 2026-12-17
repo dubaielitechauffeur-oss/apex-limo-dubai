@@ -22,7 +22,10 @@
       "luxuryChauffeur": "Luxus-Chauffeur",
       "vipTransportation": "VIP-Transport",
       "eventTransportation": "Veranstaltungstransport",
-      "weddingChauffeur": "Hochzeitschauffeur"
+      "weddingChauffeur": "Hochzeitschauffeur",
+      "staffTransportation": "Mitarbeitertransport",
+      "luxuryLimousine": "Luxuslimousine",
+      "privateTransportation": "Privattransfer"
     },
     "locationsChildren": {
       "dubaiMarina": "Dubai Marina",

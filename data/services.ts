@@ -1,6 +1,9 @@
 import type { Locale } from "@/i18n/routing";
-import type { PublicSeo } from "@/lib/public/seo-fields";
+import { resolvePublicSeo, type PublicSeo } from "@/lib/public/seo-fields";
 import type { Localized } from "@/lib/i18n-types";
+import { routing } from "@/i18n/routing";
+import { availableLocalesFor } from "@/lib/public/translation-coverage";
+import { AGENCY_SERVICES } from "@/data/services-agency";
 
 export interface ServiceFAQ {
   question: Localized;
@@ -43,6 +46,17 @@ export interface Service {
   image: ServiceImage;
   /** Short 2-3 word chips shown on the homepage service card (not full sentences). */
   tags: Localized<string[]>;
+  /**
+   * Optional meta title / description / H1 / section-heading overrides, in
+   * the same shape the CMS stores on `Service.seo`. The CMS import writes them
+   * to the row, so they show up (and stay editable) in admin → Services → SEO.
+   */
+  seo?: {
+    title: Partial<Localized>;
+    description: Partial<Localized>;
+    h1?: Partial<Localized>;
+    headings?: Record<string, Partial<Localized>>;
+  };
 }
 
 export const SERVICES: Service[] = [
@@ -2068,6 +2082,7 @@ export const SERVICES: Service[] = [
       },
     ],
   },
+  ...AGENCY_SERVICES,
 ];
 
 function pick<T>(value: Localized<T>, locale: Locale): T {
@@ -2094,8 +2109,9 @@ export interface PlainService {
   heroMobileImage?: { src: string; alt: string };
   tags: string[];
   /** Admin SEO Manager overrides for this row, when the CMS is the source.
-   *  Always undefined for the static fallback data below — those rows have no
-   *  SEO Manager entry, so pages keep their template-generated metadata. */
+   *  For the static fallback data it is undefined unless the row declares its
+   *  own `seo` (the agency pages do), so other pages keep their
+   *  template-generated metadata. */
   seo?: PublicSeo;
   /** Locales this row actually has translated copy for. Undefined means all
    *  six (the static data below, and any fully-translated CMS row) — see
@@ -2124,7 +2140,21 @@ export function localizeService(service: Service, locale: Locale): PlainService 
     })),
     image: { src: service.image.src, alt: pick(service.image.alt, locale) },
     tags: pick(service.tags, locale),
+    seo: service.seo ? (resolvePublicSeo(service.seo, locale) ?? undefined) : undefined,
+    availableLocales: partialLocales([service.name, service.shortDescription, service.longDescription]),
   };
+}
+
+/**
+ * The static rows below were all fully translated, so they report
+ * `undefined` (= every locale). A row written in English only — the agency
+ * pages in data/services-agency.ts — reports just the locales it has copy for,
+ * so it is not advertised in hreflang or the localized sitemap as six
+ * languages of the same English page.
+ */
+function partialLocales(fields: readonly unknown[]): Locale[] | undefined {
+  const locales = availableLocalesFor(fields);
+  return locales.length === routing.locales.length ? undefined : locales;
 }
 
 export function getAllServices(locale: Locale): PlainService[] {

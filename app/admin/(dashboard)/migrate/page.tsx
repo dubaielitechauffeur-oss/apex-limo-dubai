@@ -14,7 +14,7 @@ export default async function MigratePage() {
     <div className="mx-auto max-w-lg p-8">
       <h1 className="mb-2 text-2xl font-bold">Database Migration</h1>
       <p className="mb-6 text-sm text-gray-500">
-        One-time fleet import from static data. Safe to run multiple times — existing rows are skipped. Requires MIGRATE_SECRET in environment.
+        Imports vehicles and services from static data that are not in the database yet. Safe to run multiple times — existing rows are skipped. Requires MIGRATE_SECRET in environment.
       </p>
       <MigrateClient />
     </div>

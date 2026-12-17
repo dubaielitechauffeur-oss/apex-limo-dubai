@@ -8,6 +8,9 @@ import {
   ShieldCheck,
   PartyPopper,
   Heart,
+  Building2,
+  Gem,
+  Car,
   type LucideIcon,
 } from "lucide-react";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -51,6 +54,9 @@ const ICONS: Record<string, LucideIcon> = {
   "vip-transportation": ShieldCheck,
   "event-transportation": PartyPopper,
   "wedding-chauffeur": Heart,
+  "staff-transportation": Building2,
+  "luxury-limousine-dubai": Gem,
+  "private-transportation": Car,
 };
 
 interface PageProps {
