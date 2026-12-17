@@ -20,6 +20,22 @@ interface RevealProps {
  *  working, not that the visitor simply hasn't scrolled here yet. */
 const OBSERVER_FAILSAFE_MS = 1500;
 
+/** Share of the element that must be on screen before it reveals. */
+const DEFAULT_THRESHOLD = 0.15;
+
+/**
+ * The observer threshold for one element. 15% works for ordinary blocks, but
+ * an element taller than the viewport can never have 15% of itself on screen
+ * once it is more than ~6.7 screens tall — long service copy on a phone was
+ * exactly that, and stayed invisible forever. For tall elements the threshold
+ * drops to "a quarter of a screen's worth of it is visible".
+ */
+function revealThreshold(node: HTMLElement): number {
+  const height = node.getBoundingClientRect().height;
+  if (!height) return DEFAULT_THRESHOLD;
+  return Math.min(DEFAULT_THRESHOLD, (window.innerHeight * 0.25) / height);
+}
+
 /**
  * Fires once when the wrapped content scrolls into view, then fades/rises it
  * into place with a CSS transition — no animation library, just
@@ -70,7 +86,7 @@ export default function Reveal({
           observer.unobserve(node);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+      { threshold: revealThreshold(node), rootMargin: "0px 0px -60px 0px" }
     );
 
     failsafe = setTimeout(() => setIsVisible(true), OBSERVER_FAILSAFE_MS);
