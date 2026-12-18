@@ -39,7 +39,8 @@ export type CtaPlacement =
   | "vehicle_detail"
   | "contact_page"
   | "form_success"
-  | "offer_popup";
+  | "offer_popup"
+  | "b2b_rates";
 
 interface LeadEventParams {
   /** Vehicle or service slug/name — categorical, never customer data. */
